@@ -1,5 +1,5 @@
 In general, follow: https://wiki.archlinux.org/index.php/Installation_guide
-### Initial network setup on Archis
+### Initial network setup on Archiso
 ```sh
 ip link set wlp0s20f3 up
 # for some unknown reasons, `wifi-menu` will be able to scan for networks (only if interface is UP),
