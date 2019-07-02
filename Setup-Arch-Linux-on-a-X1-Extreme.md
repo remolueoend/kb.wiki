@@ -16,3 +16,10 @@ netctl restart wifi-profile
 timedatectl set-ntp true
 timedatectl set-timezone Europe/***
 ```
+
+#### Install GRUB
+after `arch-chroot /mnt`:
+* follow https://wiki.archlinux.org/index.php/GRUB, section `UEFI Systems/Installation`
+* additionally install `os-prober`
+* make sure to keep `/efi` mounted while executing `grub-mkconfig`
+* see: https://wiki.archlinux.org/index.php/GRUB#Detecting_other_operating_systems 
