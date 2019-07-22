@@ -22,7 +22,7 @@ timedatectl set-timezone Europe/***
 #### Disk Partitioning
 Expecting already existing partitions: Windows related partitions are resized to a minimum using obscure Powershell(TM) commands. EFI system partition already in place.
 
-Only re-format linux root partition and linux swap partition as described in the guide. Except from the root partition (`mount /dev/PARTITION_ID /mnt`), nothing has to be mounted before continuing. 
+Only re-format linux root partition and linux swap partition as described in the guide. Except from the root partition (`mount /dev/PARTITION_ID /mnt`), no other partitions have to be mounted before continuing. 
 
 #### Install GRUB
 after `arch-chroot /mnt`:
