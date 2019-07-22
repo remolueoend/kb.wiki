@@ -19,9 +19,20 @@ timedatectl set-ntp true
 timedatectl set-timezone Europe/***
 ```
 
+#### Disk Partitioning
+Expecting already existing partitions: Windows related partitions are resized to a minimum using obscure Powershell(TM) commands. EFI system partition already in place.
+
+Only re-format linux root partition and linux swap partition as described in the guide. Except from the root partition (`mount /dev/PARTITION_ID /mnt`), nothing has to be mounted before continuing. 
+
 #### Install GRUB
 after `arch-chroot /mnt`:
 * follow https://wiki.archlinux.org/index.php/GRUB, section `UEFI Systems/Installation`
 * additionally install `os-prober`
 * make sure to keep `/efi` mounted while executing `grub-mkconfig`
-* see: https://wiki.archlinux.org/index.php/GRUB#Detecting_other_operating_systems 
+* see: https://wiki.archlinux.org/index.php/GRUB#Detecting_other_operating_systems
+
+#### Before booting into Setup
+Because - compared to the live boot environment - tools like `wifi-menu` etc. are missing on the new setup, they should be installed during the setup. Just make sure to `chroot` into `/mnt` first:
+```sh
+pacman -S wifi-menu
+```
