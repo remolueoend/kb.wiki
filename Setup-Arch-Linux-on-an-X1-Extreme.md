@@ -1,5 +1,7 @@
 In general, follow: https://wiki.archlinux.org/index.php/Installation_guide
 ### ArchISO
+Make sure you have secure boot disabled in UEFI/BIOS settings, else you won't be able to start ArchISO from a flash USB.
+
 #### Network
 ```sh
 ip link set wlp0s20f3 up
