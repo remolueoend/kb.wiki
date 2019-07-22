@@ -34,5 +34,5 @@ after `arch-chroot /mnt`:
 #### Before booting into Setup
 Because - compared to the live boot environment - tools like `wifi-menu` etc. are missing on the new setup, they should be installed during the setup. Just make sure to `chroot` into `/mnt` first:
 ```sh
-pacman -S wifi-menu
+pacman -S wireless_tools wpa_supplicant dialog
 ```
