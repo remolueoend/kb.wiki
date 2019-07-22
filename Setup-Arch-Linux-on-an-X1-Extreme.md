@@ -1,4 +1,8 @@
 In general, follow: https://wiki.archlinux.org/index.php/Installation_guide
+
+### Hardware
+First of all, set F1-F12 as primary keys by setting `F1-F12 as Primary Function` to `enabled` in BIOS settings under `Config/Keyboard/Mouse`.
+
 ### ArchISO
 Make sure you have secure boot disabled in UEFI/BIOS settings, else you won't be able to start ArchISO from a flash USB.
 
