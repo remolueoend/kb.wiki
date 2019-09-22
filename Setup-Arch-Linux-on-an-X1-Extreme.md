@@ -33,6 +33,7 @@ after `arch-chroot /mnt`:
 * follow https://wiki.archlinux.org/index.php/GRUB, section `UEFI Systems/Installation`
 * additionally install `os-prober`
 * mount EFI using: `mkdir /efi && mount /dev/EFI_PARTITION_ID /efi`
+* if a previously installed system is replaced, remove its directory from `/efi/EFI/`.
 * make sure to keep `/efi` mounted while executing `grub-mkconfig`
 * see: https://wiki.archlinux.org/index.php/GRUB#Detecting_other_operating_systems
 
