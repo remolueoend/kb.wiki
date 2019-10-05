@@ -17,3 +17,15 @@ case $1 in
   +) echo $(($(< $bl_dev/brightness) + $step)) >$bl_dev/brightness;;
 esac
 ```
+
+4. Create following files for registering the newly created ACPI event handler:
+```
+# /etc/acpi/events/bl_d
+event=video/brightnessdown
+action=/etc/acpi/handlers/bl -
+```
+```
+# /etc/acpi/events/bl_u
+event=video/brightnessup
+action=/etc/acpi/handlers/bl +
+```
