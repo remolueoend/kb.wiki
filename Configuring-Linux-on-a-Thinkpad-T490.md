@@ -8,6 +8,7 @@ ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="intel_backlight", RUN+="/bin/chm
 ```
 3. Create ACPI handler for backlight control keys at `/etc/acpi/handlers/bl`:
 ```sh
+#!/bin/sh
 bl_dev=/sys/class/backlight/intel_backlight
 step=1000
 
