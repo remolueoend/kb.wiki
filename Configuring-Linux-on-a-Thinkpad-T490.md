@@ -6,7 +6,7 @@ Assuming the brightness control keys do not work by default, [this article](http
 ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="intel_backlight", RUN+="/bin/chgrp wheel /sys/class/backlight/%k/brightness"
 ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="intel_backlight", RUN+="/bin/chmod g+w /sys/class/backlight/%k/brightness"
 ```
-3. Create ACPI handler for backlight control keys at `/etc/acpi/handlers/bl`:
+3. Create [ACPI](https://wiki.archlinux.org/index.php/Acpid) handler for backlight control keys at `/etc/acpi/handlers/bl`:
 ```sh
 #!/bin/sh
 bl_dev=/sys/class/backlight/intel_backlight
