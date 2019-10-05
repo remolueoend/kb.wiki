@@ -6,4 +6,13 @@ Assuming the brightness control keys do not work by default, [this article](http
 ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="intel_backlight", RUN+="/bin/chgrp wheel /sys/class/backlight/%k/brightness"
 ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="intel_backlight", RUN+="/bin/chmod g+w /sys/class/backlight/%k/brightness"
 ```
-3. 
+3. Create ACPI handler for backlight control keys at `/etc/acpi/handlers/bl`:
+```sh
+bl_dev=/sys/class/backlight/intel_backlight
+step=1000
+
+case $1 in
+  -) echo $(($(< $bl_dev/brightness) - $step)) >$bl_dev/brightness;;
+  +) echo $(($(< $bl_dev/brightness) + $step)) >$bl_dev/brightness;;
+esac
+```
