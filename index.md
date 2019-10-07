@@ -1,4 +1,5 @@
-# Welcome to the KB wiki!
+# Linux Setup
 
-1. [Linux Setup](linux_setup/index)
+1. [Setup Arch-Linux on a Thinkpad](Setup-Arch-Linux-on-a-Thinkpad)
+2. [Configuring Linux fon a T490](Configuring-Linux-on-a-Thinkpad-T490)
 
