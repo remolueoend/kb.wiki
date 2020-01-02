@@ -1,9 +1,2 @@
-* Linux Setup
-  1. [[Setup Arch-Linux on a Thinkpad][Setup-Arch-Linux-on-a-Thinkpad.md]]
-  2. [[Configuring Linux fon a T490][Configuring-Linux-on-a-Thinkpad-T490]]
-     
-* Configuring Linux fon a T490
-  foo bar baz
-
-* Setup Arch-Linux on a Thinkpad
-  blabla
+* Personal Wiki
+  Contains article about things I've learnt while doing more or less relevant stuff. Use the sidebar to search for articles.
