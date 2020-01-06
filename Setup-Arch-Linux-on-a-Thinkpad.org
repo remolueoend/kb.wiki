@@ -1,4 +1,5 @@
 * Setup Arch Linux on a Thinkpad
+  
   In general, follow: [[https://wiki.archlinux.org/index.php/Installation_guide]]
 
 ** Hardware
@@ -17,6 +18,7 @@
      ip link set wlp0s20f3 down
      netctl restart wifi-profile
    #+END_SRC
+   
 
 ** DateTime
    #+begin_src shell
@@ -31,12 +33,12 @@
 
 ** Install GRUB
    after =arch-chroot /mnt=:
-   * follow [[https://wiki.archlinux.org/index.php/GRUB]], section =UEFI Systems/Installation=
-   * additionally install =os-prober=
-   * mount EFI using: =mkdir /efi && mount /dev/EFI_PARTITION_ID /efi=
-   * if a previously installed system is replaced, remove its directory from =/efi/EFI/=.
-   * After installation, only =grub-mkconfig -o /boot/grub/grub.cfg= is required. Make sure to keep =/efi= mounted while executing =grub-mkconfig=.
-   * see: [[https://wiki.archlinux.org/index.php/GRUB#Detecting_other_operating_systems]]
+   1. follow [[https://wiki.archlinux.org/index.php/GRUB]], section =UEFI Systems/Installation=
+   2. additionally install =os-prober=
+   3. mount EFI using: =mkdir /efi && mount /dev/EFI_PARTITION_ID /efi=
+   4. if a previously installed system is replaced, remove its directory from =/efi/EFI/=.
+   5. After installation, only =grub-mkconfig -o /boot/grub/grub.cfg= is required. Make sure to keep =/efi= mounted while executing =grub-mkconfig=.
+   6. see: [[https://wiki.archlinux.org/index.php/GRUB#Detecting_other_operating_systems]]
 
 ** Before booting into Setup
    Because - compared to the live boot environment - tools like =wifi-menu= etc. are missing on the new setup, they should be installed during the setup. Just make sure to =chroot= into =/mnt= first:

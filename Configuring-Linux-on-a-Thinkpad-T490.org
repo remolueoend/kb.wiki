@@ -30,3 +30,15 @@
     event=video/brightnessup
     action=/etc/acpi/handlers/bl +
   #+end_src
+  
+* Network
+  Following setup is the most stable I was able to find:
+  1. Install, start and enable  [[https://wiki.archlinux.org/index.php/NetworkManager][NetworkManager]] 
+  2. Stop and disable/uninstall =dhcpcd= service
+  3. Use whatever =nm= frontend you like, such as [[https://www.archlinux.org/packages/?name=network-manager-applet][network-manager-applet]]
+  4. Install, start and enable [[https://wiki.archlinux.org/index.php/Systemd-resolved][systemd-resolved]]. Make sure to correctly symlink =/etc/resolv.conf=
+ #+BEGIN_SRC shell
+  ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+#+END_SRC
+ 
+
