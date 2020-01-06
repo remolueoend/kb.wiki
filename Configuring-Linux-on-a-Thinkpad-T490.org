@@ -42,9 +42,11 @@
 #+END_SRC
 
 * Useful Tools
-  * [[https://wiki.archlinux.org/index.php/Powertop][powertop]] for monitoring power consumption and configuring power management settings
-  * [[https://www.archlinux.org/packages/extra/x86_64/powerdevil/][powerdevil]] for power saving settings (screen dimming, sleep mode, etc). Installed at =/usr/lib/org_kde_powerdevil=
-  * [[https://github.com/amanusk/s-tui][s-tui]] for monitoring CPU usage/performance
+** energy consumption and performance
+   * [[https://wiki.archlinux.org/index.php/Powertop][powertop]] for monitoring power consumption and configuring power management settings
+   * [[https://www.archlinux.org/packages/extra/x86_64/powerdevil/][powerdevil]] for power saving settings (screen dimming, sleep mode, etc). Installed at =/usr/lib/org_kde_powerdevil=
+   * [[https://github.com/amanusk/s-tui][s-tui]] for monitoring CPU usage/performance
+   * [[https://github.com/d4nj1/TLPUI][tlpui]] frontend for [[https://wiki.archlinux.org/index.php/TLP][tlp]]
 
- 
+
 
