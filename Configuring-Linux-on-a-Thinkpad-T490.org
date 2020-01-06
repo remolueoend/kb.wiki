@@ -40,5 +40,9 @@
  #+BEGIN_SRC shell
   ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
 #+END_SRC
+
+* Useful Tools
+  * [[https://wiki.archlinux.org/index.php/Powertop][powertop]] for monitoring power consumption and configuring power management settings
+  * [[https://github.com/amanusk/s-tui][s-tui]] for monitoring CPU usage/performance
  
 
