@@ -41,6 +41,16 @@
   ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
 #+END_SRC
 
+* Security
+** Session Locking
+   When using [[https://wiki.archlinux.org/index.php/LightDM][light-dm]] as a display manager, =dm-tool lock= is not enough to
+   lock the screen. It can be easily bypassed by pressing =Ctrl+Alt+F7=
+   switching back to the previous X session on the greeting screen (which is
+   started on TTY 8). Therefore, a custom locker shoud be used, such as
+   [[https://github.com/the-cavalry/light-locker][light-locker]]. If =light-locker= is no started automatically along every
+   session, add =light-locker &= to =~./.xprofile=. Use =light-locker-command
+   -l= to lock the session.
+   
 * Useful Tools
 ** energy consumption and performance
    * [[https://wiki.archlinux.org/index.php/Powertop][powertop]] for monitoring power consumption and configuring power management settings
