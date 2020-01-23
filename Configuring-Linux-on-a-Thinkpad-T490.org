@@ -31,15 +31,36 @@
     action=/etc/acpi/handlers/bl +
   #+end_src
   
+* Hibernate  
+  [[https://wiki.archlinux.org/index.php/Power_management/Suspend_and_hibernate#Hibernation][Main Article on Archwiki]]
+  
+** Preparations
+   if =/etc/fstab= is empty, regenerate the file (as root):
+   #+begin_src bash
+     rm /etc/fstab
+     genfstab / -U > /etc/fstab 
+   #+end_src
+  
+   if for any reason =swapon= does not show any swap partition, follow [[https://wiki.archlinux.org/index.php/Swap][ArchWiki:Swap]]: 
+   * use =mkswap=
+   * add the required entry to =/etc/fstab=
+  
+** Configure kernel params / initramfs    
+   1. get the =/dev/...= path or UUID of the swap partition from =fdisk -l=
+   2. Add =resume=<SWAP_PART_PATH_OR_UUID>= to =/etc/default/grub= under =GRUB_CMDLINE_LINUX_DEFAULT=
+   3. regenerate the grub config with =grub-mkconfig -o /boot/grub/grub.cfg=
+   4. Configure =initramfs= hooks under =/etc/mkinitcpio.conf= by adding =resume= to =HOOKS=, right before =fsck=
+   5. reboot
+   6. use =systemd hibernate= to hibernate.
 * Network
   Following setup is the most stable I was able to find:
   1. Install, start and enable  [[https://wiki.archlinux.org/index.php/NetworkManager][NetworkManager]] 
   2. Stop and disable/uninstall =dhcpcd= service
   3. Use whatever =nm= frontend you like, such as [[https://www.archlinux.org/packages/?name=network-manager-applet][network-manager-applet]]
   4. Install, start and enable [[https://wiki.archlinux.org/index.php/Systemd-resolved][systemd-resolved]]. Make sure to correctly symlink =/etc/resolv.conf=
- #+BEGIN_SRC shell
-  ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
-#+END_SRC
+  #+BEGIN_SRC shell
+    ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+  #+END_SRC
 
 * Security
 ** Session Locking
