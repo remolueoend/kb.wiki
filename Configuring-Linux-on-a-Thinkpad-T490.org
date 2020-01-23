@@ -52,6 +52,15 @@
    4. Configure =initramfs= hooks under =/etc/mkinitcpio.conf= by adding =resume= to =HOOKS=, right before =fsck=
    5. reboot
    6. use =systemd hibernate= to hibernate.
+** Event handlers
+   To trigger hibernation on certain events, set the appropriate fields in =/etc/systemd/logind.conf=, such as:
+   #+begin_src bash
+     HandleLidSwitch=hibernate
+     HandleLidSwitchExternalPower=suspend
+     HandleLidSwitchDocked=ignore
+     LidSwitchIgnoreInhibited=yes
+   #+end_src
+
 * Network
   Following setup is the most stable I was able to find:
   1. Install, start and enable  [[https://wiki.archlinux.org/index.php/NetworkManager][NetworkManager]] 
