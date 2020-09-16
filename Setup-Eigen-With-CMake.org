@@ -3,7 +3,13 @@
 See https://sites.google.com/site/alexeyvakimov/mini-tutorials/programming-boost-python-c/cmake-tutorial for more details.
 
 1. [[https://gitlab.com/libeigen/eigen/-/releases][Download]] and unzip Eigen to a global directory =EigenDir=, e.g. =~/dev/libs/eigen-x.x.x=.
-2. Add following line right after =project(Eigen3)= in =<EigenDir>/CMakeLists.txt=: =set (CMAKE_INSTALL_PREFIX ${PROJECT_SOURCE_DIR}/_install)=.
+
+2. Add following line right after =project(Eigen3)= in =<EigenDir>/CMakeLists.txt=:
+#+BEGIN_SRC cmake
+set (CMAKE_INSTALL_PREFIX ${PROJECT_SOURCE_DIR}/_install)
+#+END_SRC
+
+
 3. build and install the eigen library (in =<EigenDir>=):
 #+BEGIN_SRC shell
  mkdir _build
