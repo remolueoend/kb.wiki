@@ -27,7 +27,7 @@
    #+end_src
 
 ** Disk Partitioning
-   Expecting already existing partitions: Windows related partitions are resized to a minimum using obscure Powershell(TM) commands. EFI system partition already in place.
+   Expecting already existing partitions: Windows related partitions are resized to a minimum using [[https://superuser.com/a/1175556][obscure Powershell(TM) commands]]. EFI system partition already in place.
 
    Only re-format linux root partition and linux swap partition as described in the guide. Except from the root partition (=mount /dev/PARTITION_ID /mnt=), no other partitions have to be mounted before continuing. 
 
